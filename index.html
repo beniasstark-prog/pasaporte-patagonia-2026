@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pasaporte de Expedición · Patagonia 2026</title>
+  <meta name="theme-color" content="#12263a" />
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --desk-dark: #1d140e;
+      --desk-mid: #2c1e15;
+      --passport-navy: #12263a;
+      --passport-navy-deep: #0b1826;
+      --gold: #cfa355;
+      --gold-soft: rgba(207, 163, 85, 0.26);
+      --paper: #fbf7ef;
+      --paper-edge: #e6dcc8;
+      --ink: #1d242b;
+      --ink-muted: #5b6570;
+      --accent-teal: #1d6b63;
+      --stamp-ink: #8d2626;
+      --stamp-ink-soft: rgba(141, 38, 38, 0.16);
+      --font-serif: 'Lora', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --shadow-page: 0 18px 42px rgba(10, 8, 6, 0.34);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(207, 163, 85, 0.08), transparent 45%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        linear-gradient(155deg, var(--desk-mid), var(--desk-dark));
+      padding: 18px 14px 48px;
+    }
+
+    .topbar {
+      max-width: 980px;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(18, 38, 58, 0.92);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 10px 14px;
+      color: #f6efe2;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .clock-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .clock-pill {
+      font-family: var(--font-mono);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(207, 163, 85, 0.35);
+      color: #f9dfa8;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+
+    .sync-badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(29, 107, 99, 0.28);
+      color: #bceae4;
+      border: 1px solid rgba(188, 234, 228, 0.28);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 9px;
+      padding: 6px 11px;
+      border: 1px solid rgba(207, 163, 85, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fbf7ef;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: rgba(207, 163, 85, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #14191f;
+      border-color: var(--gold);
+    }
+
+    .sim-bar {
+      max-width: 980px;
+      margin: 0 auto 14px;
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #fff8e7;
+      border: 1px solid #d9b572;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+    }
+
+    .sim-bar.active { display: flex; }
+
+    .sim-bar input {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #c3a46b;
+      background: #fff;
+    }
+
+    .passport-wrap { max-width: 980px; margin: 0 auto; }
+
+    .day-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .day-tab {
+      flex: 0 0 auto;
+      font-family: var(--font-serif);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 10px 10px 0 0;
+      border: 1px solid rgba(207, 163, 85, 0.35);
+      border-bottom: none;
+      background: rgba(18, 38, 58, 0.78);
+      color: #e8dcc4;
+      cursor: pointer;
+    }
+
+    .day-tab.active {
+      background: var(--paper);
+      color: var(--passport-navy);
+      border-color: var(--paper-edge);
+    }
+
+    .passport-sheet {
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 16%, rgba(207, 163, 85, 0.08), transparent 36%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(18, 38, 58, 0.015) 0px,
+          rgba(18, 38, 58, 0.015) 1px,
+          transparent 1px,
+          transparent 28px
+        ),
+        var(--paper);
+      border: 1px solid var(--paper-edge);
+      border-left: 10px solid var(--passport-navy);
+      border-radius: 6px 16px 16px 6px;
+      box-shadow: var(--shadow-page);
+      padding: 24px 24px 28px;
+      overflow: hidden;
+    }
+
+    .passport-sheet.cover-mode {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(207, 163, 85, 0.14), transparent 55%),
+        linear-gradient(160deg, var(--passport-navy), var(--passport-navy-deep));
+      color: #f7efe0;
+      border-color: rgba(207, 163, 85, 0.45);
+      border-left: 10px solid #071019;
+    }
+
+    .cover-card { text-align: center; padding: 22px 12px 10px; }
+
+    .cover-crest {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--gold);
+      background: rgba(207, 163, 85, 0.08);
+    }
+
+    .cover-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+      margin: 0 0 6px;
+      color: #f9e6be;
+    }
+
+    .cover-subtitle { font-size: 0.94rem; color: #d9cbb2; margin: 0 0 20px; }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      text-align: left;
+      margin: 0 auto 22px;
+      max-width: 720px;
+    }
+
+    .meta-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(207, 163, 85, 0.28);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .meta-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 3px;
+    }
+
+    .meta-val { font-family: var(--font-mono); font-size: 0.84rem; color: #fbf7ef; }
+
+    .mrz-box {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      color: rgba(247, 239, 224, 0.72);
+      border-top: 1px dashed rgba(207, 163, 85, 0.35);
+      padding-top: 14px;
+      word-break: break-all;
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1.5px solid var(--paper-edge);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+      margin: 0;
+      color: var(--passport-navy);
+    }
+
+    .page-date { font-family: var(--font-mono); font-size: 0.84rem; color: var(--ink-muted); }
+
+    .live-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #eef6f4;
+      border: 1px solid #b5dcd6;
+      border-left: 4px solid var(--accent-teal);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
+    }
+
+    .live-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      letter-spacing: 0.05em;
+    }
+
+    .event-list { display: grid; gap: 12px; }
+
+    .event-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 84px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--paper-edge);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+
+    .event-card.is-current {
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 2px rgba(29, 107, 99, 0.16);
+      background: #ffffff;
+    }
+
+    .event-time {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--passport-navy);
+      line-height: 1.3;
+    }
+
+    .event-title {
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin: 0 0 3px;
+      color: var(--ink);
+    }
+
+    .event-note { font-size: 0.84rem; color: var(--ink-muted); margin: 0 0 8px; }
+
+    .event-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .mini-btn {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid #c9bea8;
+      background: #fffdf9;
+      color: var(--passport-navy);
+      cursor: pointer;
+    }
+
+    .paw-stamp-btn {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2px dashed rgba(141, 38, 38, 0.35);
+      background: transparent;
+      color: rgba(141, 38, 38, 0.55);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 600;
+      transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .paw-stamp-btn svg {
+      width: 30px;
+      height: 30px;
+      fill: currentColor;
+      margin-bottom: 2px;
+    }
+
+    .paw-stamp-btn.stamped {
+      border: 2.5px solid var(--stamp-ink);
+      background: var(--stamp-ink-soft);
+      color: var(--stamp-ink);
+      transform: rotate(-11deg) scale(1.04);
+      box-shadow: inset 0 0 0 2px rgba(141, 38, 38, 0.18);
+    }
+
+    .paw-stamp-btn.just-stamped { animation: stampPop 0.32s cubic-bezier(0.2, 1.35, 0.4, 1); }
+
+    @keyframes stampPop {
+      0% { transform: scale(1.45) rotate(-20deg); opacity: 0.5; }
+      100% { transform: scale(1.04) rotate(-11deg); opacity: 1; }
+    }
+
+    .stamped-meta {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--stamp-ink);
+      margin-top: 5px;
+    }
+
+    .page-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--paper-edge);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 20, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      background: #fffdf8;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--paper-edge);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-title { font-family: var(--font-serif); font-size: 1.15rem; margin: 0; }
+
+    .code-box {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: #f3ece0;
+      border: 1px dashed #b89f72;
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin: 10px 0;
+      word-break: break-all;
+    }
+
+    @media (max-width: 640px) {
+      .event-card { grid-template-columns: 1fr auto; }
+      .event-time { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="clock-box">
+      <span id="chileClock" class="clock-pill">Chile: --/--/---- --:--:--</span>
+      <span id="liveStatusText">Cargando estado de ruta...</span>
+      <span id="syncStatusBadge" class="sync-badge" role="status" aria-live="polite">Modo Local (localStorage)</span>
+    </div>
+    <div class="controls">
+      <button id="toggleSimBtn" class="btn" type="button">Simular hora</button>
+      <button id="syncConfigBtn" class="btn" type="button">Sincronizar en vivo</button>
+      <button id="resetStampsBtn" class="btn" type="button">Limpiar timbres</button>
+    </div>
+  </header>
+
+  <section id="simBar" class="sim-bar" aria-label="Simulador de fecha y hora">
+    <strong>Simulador Chile:</strong>
+    <input id="simDate" type="date" min="2026-12-01" max="2026-12-08" value="2026-12-01" />
+    <input id="simTime" type="time" value="09:00" />
+    <button id="applySimBtn" class="btn btn-gold" type="button">Aplicar hora</button>
+    <button id="clearSimBtn" class="btn" type="button">Volver a hora real</button>
+  </section>
+
+  <main class="passport-wrap">
+    <nav id="dayTabs" class="day-tabs" aria-label="Páginas del pasaporte"></nav>
+    <section id="passportSheet" class="passport-sheet" aria-live="polite"></section>
+  </main>
+
+  <div id="docModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="docModalTitle" class="modal-title">Respaldo de Reserva</h3>
+        <button id="closeDocModal" class="mini-btn" type="button">Cerrar</button>
+      </div>
+      <div id="docModalBody"></div>
+    </div>
+  </div>
+
+  <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="syncModalTitle" class="modal-title">Sincronización en Vivo (Firebase Realtime DB)</h3>
+        <button id="closeSyncModal" class="mini-btn" type="button">Cerrar</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--ink-muted); margin-top: 0;">
+        Ambos celulares comparten los timbres de esta sala. Con conexión, los cambios aparecen automáticamente. Sin conexión, quedan pendientes hasta recuperarla.
+      </p>
+      <label for="roomCodeInput" style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Código de sala compartida</label>
+      <input id="roomCodeInput" type="text" value="patagonia-dic-2026" style="width:100%; padding:8px; border-radius:8px; border:1px solid #c9bea8; font-family:var(--font-mono); margin-bottom:10px;" />
+      <label for="dbUrlInput" style="display:block; font-size:0.78rem; font-weight:600; margin-bottom:4px;">Database URL de Firebase (opcional si ya está en el código)</label>
+      <input id="dbUrlInput" type="url" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com" style="width:100%; padding:8px; border-radius:8px; border:1px solid #c9bea8; font-family:var(--font-mono); margin-bottom:12px;" />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button id="saveSyncBtn" class="btn btn-gold" type="button">Guardar sala</button>
+      </div>
+      <p id="syncHint" style="font-size:0.76rem; color:var(--accent-teal); margin-top:10px; margin-bottom:0;"></p>
+    </div>
+  </div>
+
+  <script>
+    const FIREBASE_CONFIG = {
+      databaseURL: "https://pasaporte-patagonia-2026-default-rtdb.firebaseio.com"
+    };
+
+    const STORAGE_KEY = "patagonia_passport_stamps_v2";
+    const SYNC_PREF_KEY = "patagonia_passport_sync_v1";
+
+    const PAW_SVG = `
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="32" cy="40" rx="13" ry="10.5" />
+        <circle cx="17" cy="25" r="5.5" />
+        <circle cx="27" cy="18" r="5.5" />
+        <circle cx="37" cy="18" r="5.5" />
+        <circle cx="47" cy="25" r="5.5" />
+      </svg>
+    `;
+
+    const PASSPORT_PAGES = [
+      {
+        id: "cover",
+        tabLabel: "Portada",
+        isCover: true,
+        title: "Pasaporte de Expedición",
+        subtitle: "Magallanes & Torres del Paine · 01 al 08 de Diciembre 2026",
+        holders: "Benjamín Abarca & Mirla Allende",
+        region: "Región de Magallanes · Chile",
+        dates: "01 DIC 2026 – 08 DIC 2026",
+        mrz: "P<CHLBARCA<<BENJAMIN<Y<MIRLA<<<<<<<<<<<<<<<<<<\nPAT202612018CHL2612084MAGALLANES<<<<<<<<<<<<<<"
+      },
+      {
+        id: "day-1",
+        tabLabel: "Día 1 · 01 Dic",
+        dateStr: "2026-12-01",
+        displayDate: "Martes 01 de Diciembre de 2026",
+        title: "Santiago → Punta Arenas",
+        events: [
+          {
+            id: "d1-e1",
+            time: "08:30",
+            endTime: "09:15",
+            title: "Ingreso Estacionamiento Aeropuerto SCL",
+            note: "Entrada con patente y respaldo de reserva.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aeropuerto+Arturo+Merino+Benitez+Santiago",
+            doc: { label: "Reserva Estacionamiento", code: "EAP237458", detail: "Check-in 01.12.2026 · Salida 07.12.2026 · Terminal 1" }
+          },
+          {
+            id: "d1-e2",
+            time: "11:12",
+            endTime: "14:40",
+            title: "Vuelo SKY H2 1601 · SCL → PUQ",
+            note: "Salida desde Terminal 1 hacia Punta Arenas.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aeropuerto+Presidente+Carlos+Ibanez+del+Campo+Punta+Arenas",
+            doc: { label: "Tarjeta / Reserva SKY", code: "IXMLUW", detail: "Vuelo H2 1601 · Asientos 20E y 20F" }
+          },
+          {
+            id: "d1-e3",
+            time: "15:15",
+            endTime: "16:30",
+            title: "Check-in Patagonia Hotel & Apart Suite",
+            note: "Dejar equipaje y descansar tras el vuelo.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Patagonia+Hotel+Apart+Suite+Punta+Arenas",
+            doc: { label: "Reserva Patagonia Hotel", code: "5656026953 · PIN 1214", detail: "Punta Arenas · Confirmación de alojamiento" }
+          },
+          {
+            id: "d1-e4",
+            time: "20:00",
+            endTime: "22:00",
+            title: "Cena en La Yegua Loca",
+            note: "Primera noche en Punta Arenas.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=La+Yegua+Loca+Punta+Arenas",
+            doc: null
+          }
+        ]
+      },
+      {
+        id: "day-2",
+        tabLabel: "Día 2 · 02 Dic",
+        dateStr: "2026-12-02",
+        displayDate: "Miércoles 02 de Diciembre de 2026",
+        title: "Café, Fuerte Bulnes y Estrecho",
+        events: [
+          {
+            id: "d2-e1",
+            time: "09:00",
+            endTime: "10:15",
+            title: "Desayuno en Cactus Coffee",
+            note: "Café de especialidad antes de salir al sur.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Cactus+Coffee+Punta+Arenas",
+            doc: null
+          },
+          {
+            id: "d2-e2",
+            time: "11:00",
+            endTime: "13:30",
+            title: "Visita a Fuerte Bulnes",
+            note: "Recorrido histórico junto al Estrecho de Magallanes.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Fuerte+Bulnes+Magallanes",
+            doc: null
+          },
+          {
+            id: "d2-e3",
+            time: "14:00",
+            endTime: "16:00",
+            title: "Mirador del Estrecho de Magallanes",
+            note: "Paseo costero y vistas del estrecho.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Estrecho+de+Magallanes+Punta+Arenas",
+            doc: null
+          }
+        ]
+      },
+      {
+        id: "day-3",
+        tabLabel: "Día 3 · 03 Dic",
+        dateStr: "2026-12-03",
+        displayDate: "Jueves 03 de Diciembre de 2026",
+        title: "Parque Marino Francisco Coloane",
+        events: [
+          {
+            id: "d3-e1",
+            time: "06:30",
+            endTime: "16:30",
+            title: "Navegación Solo Expediciones",
+            note: "Avistamiento de fauna austral en Parque Marino Francisco Coloane.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Parque+Marino+Francisco+Coloane",
+            doc: { label: "Reserva Solo Expediciones", code: "COLOANE-03DEC", detail: "Expedición Parque Marino Francisco Coloane · 03 Dic 2026" }
+          },
+          {
+            id: "d3-e2",
+            time: "20:00",
+            endTime: "22:00",
+            title: "Cena en Aima Restaurant",
+            note: "Cierre de jornada en Punta Arenas.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aima+Restaurant+Punta+Arenas",
+            doc: null
+          }
+        ]
+      },
+      {
+        id: "day-4",
+        tabLabel: "Día 4 · 04 Dic",
+        dateStr: "2026-12-04",
+        displayDate: "Viernes 04 de Diciembre de 2026",
+        title: "Rumbo a Torres del Paine · 4x4",
+        events: [
+          {
+            id: "d4-e1",
+            time: "08:30",
+            endTime: "09:30",
+            title: "Café en Holaste! Specialty Coffee",
+            note: "Pausa matinal en Punta Arenas.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Holaste+Specialty+Coffee+Punta+Arenas",
+            doc: null
+          },
+          {
+            id: "d4-e2",
+            time: "10:00",
+            endTime: "11:00",
+            title: "Retiro de Suzuki Jimny 4x4",
+            note: "Revisión del vehículo y carga de combustible.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Punta+Arenas+Chile",
+            doc: { label: "Reserva Vehículo 4x4", code: "JIMNY-04DEC", detail: "Suzuki Jimny 4x4 · Retiro 04 Dic 2026" }
+          },
+          {
+            id: "d4-e3",
+            time: "14:30",
+            endTime: "18:30",
+            title: "Ingreso a Parque Nacional Torres del Paine",
+            note: "Ruta panorámica hacia el macizo.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Parque+Nacional+Torres+del+Paine",
+            doc: { label: "Entrada Torres del Paine", code: "3FH5U5KB10UF", detail: "Pase de acceso al parque nacional" }
+          },
+          {
+            id: "d4-e4",
+            time: "19:00",
+            endTime: "22:00",
+            title: "Pernocte en Camping Río Serrano",
+            note: "Noche dentro del parque.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Camping+Rio+Serrano+Torres+del+Paine",
+            doc: { label: "Reserva Camping Río Serrano", code: "RIO-SERRANO-04DEC", detail: "Pernocte 04 de diciembre · Torres del Paine" }
+          }
+        ]
+      },
+      {
+        id: "day-5",
+        tabLabel: "Día 5 · 05 Dic",
+        dateStr: "2026-12-05",
+        displayDate: "Sábado 05 de Diciembre de 2026",
+        title: "Glaciar Grey y Puerto Natales",
+        events: [
+          {
+            id: "d5-e1",
+            time: "08:30",
+            endTime: "13:30",
+            title: "Sector y Navegación Glaciar Grey",
+            note: "Hielos milenarios y sendero costero.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Glaciar+Grey+Torres+del+Paine",
+            doc: null
+          },
+          {
+            id: "d5-e2",
+            time: "16:30",
+            endTime: "18:00",
+            title: "Check-in AKA Patagonia",
+            note: "Llegada a Puerto Natales.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=AKA+Patagonia+Puerto+Natales",
+            doc: { label: "Reserva AKA Patagonia", code: "AKA-NATALES-05DEC", detail: "Alojamiento en Puerto Natales" }
+          },
+          {
+            id: "d5-e3",
+            time: "18:30",
+            endTime: "19:45",
+            title: "Sesión de Hot Tub",
+            note: "Relajo después de la jornada en el parque.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=AKA+Patagonia+Puerto+Natales",
+            doc: null
+          },
+          {
+            id: "d5-e4",
+            time: "20:30",
+            endTime: "22:30",
+            title: "Cena en Santolla Natales",
+            note: "Sabores del mar patagónico en Puerto Natales.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Santolla+Puerto+Natales",
+            doc: null
+          }
+        ]
+      },
+      {
+        id: "day-6",
+        tabLabel: "Día 6 · 06 Dic",
+        dateStr: "2026-12-06",
+        displayDate: "Domingo 06 de Diciembre de 2026",
+        title: "Lago Pehoé y The Singular",
+        events: [
+          {
+            id: "d6-e1",
+            time: "09:30",
+            endTime: "15:00",
+            title: "Miradores de Lago Pehoé",
+            note: "Recorrido escénico por los lagos y cuernos del Paine.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Lago+Pehoe+Torres+del+Paine",
+            doc: null
+          },
+          {
+            id: "d6-e2",
+            time: "21:00",
+            endTime: "23:30",
+            title: "Cena en The Singular Patagonia",
+            note: "Mesa confirmada a las 21:00 hrs.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Singular+Patagonia+Puerto+Natales",
+            doc: { label: "Reserva The Singular", code: "06/12 · 21:00 HRS", detail: "2 personas · Sr. Abarca · Confirmado por Rodrigo Uribe V." }
+          }
+        ]
+      },
+      {
+        id: "day-7",
+        tabLabel: "Día 7 · 07 Dic",
+        dateStr: "2026-12-07",
+        displayDate: "Lunes 07 de Diciembre de 2026",
+        title: "Cueva del Milodón y Regreso a SCL",
+        events: [
+          {
+            id: "d7-e1",
+            time: "09:30",
+            endTime: "10:30",
+            title: "Café en Cafeto",
+            note: "Desayuno y café antes de partir al aeropuerto.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Cafeto+Puerto+Natales",
+            doc: null
+          },
+          {
+            id: "d7-e2",
+            time: "11:00",
+            endTime: "13:00",
+            title: "Monumento Natural Cueva del Milodón",
+            note: "Visita en ruta hacia el aeropuerto de Puerto Natales.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Monumento+Natural+Cueva+del+Milodon",
+            doc: { label: "Entrada Cueva del Milodón", code: "X8WSD3YNLEXF", detail: "Pase de ingreso al monumento natural" }
+          },
+          {
+            id: "d7-e3",
+            time: "17:43",
+            endTime: "20:49",
+            title: "Vuelo LATAM LA252 · PNT → SCL",
+            note: "Regreso a Santiago (Terminal 1).",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aeropuerto+Arturo+Merino+Benitez+Santiago",
+            doc: { label: "Reserva LATAM LA252", code: "LA0456944ESIM", detail: "Salida 17:43 · Llegada 20:49 hrs" }
+          },
+          {
+            id: "d7-e4",
+            time: "21:15",
+            endTime: "22:00",
+            title: "Retiro en Estacionamiento SCL",
+            note: "Salida del estacionamiento con patente y comprobante.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aeropuerto+Arturo+Merino+Benitez+Santiago",
+            doc: { label: "Comprobante Estacionamiento", code: "EAP237458", detail: "Check-out 07.12.2026 · Salida programada" }
+          }
+        ]
+      },
+      {
+        id: "day-8",
+        tabLabel: "Día 8 · 08 Dic",
+        dateStr: "2026-12-08",
+        displayDate: "Martes 08 de Diciembre de 2026",
+        title: "Cierre de Bitácora",
+        events: [
+          {
+            id: "d8-e1",
+            time: "09:00",
+            endTime: "12:00",
+            title: "Revisión Final de Recuerdos y Timbres",
+            note: "Últimos sellos de patita y cierre de la expedición.",
+            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Chile",
+            doc: null
+          }
+        ]
+      }
+    ];
+
+    const DEFAULT_ROOM = "patagonia-dic-2026";
+    const EVENT_IDS = PASSPORT_PAGES.flatMap(page => (page.events || []).map(event => event.id));
+    let activePageIndex = 0;
+    let simulatedNow = null;
+    let syncConfig = loadSyncConfig();
+    let cache = readStored(cacheKey(), { remote: {}, pending: {} });
+    let remoteStamps = cleanStamps(cache.remote);
+    let pendingStamps = cleanStamps(cache.pending, true);
+    let stampsState = { ...remoteStamps, ...pendingStamps };
+    let stream = null;
+    let syncGeneration = 0;
+    let flushing = false;
+    let syncStatus = "local";
+    let lastActivityKey = null;
+
+    function readStored(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
+    }
+
+    function cleanStamps(value, keepRemoved = false) {
+      const cleaned = {};
+      if (!value || typeof value !== "object") return cleaned;
+      for (const id of EVENT_IDS) {
+        const stamp = value[id];
+        if (!stamp || typeof stamp.stamped !== "boolean") continue;
+        if (stamp.stamped || keepRemoved) cleaned[id] = {
+          stamped: stamp.stamped,
+          at: typeof stamp.at === "string" ? stamp.at.slice(0, 100) : "",
+          updatedAt: Number(stamp.updatedAt) || 0
+        };
+      }
+      return cleaned;
+    }
+
+    function loadSyncConfig() {
+      const saved = readStored(SYNC_PREF_KEY, {});
+      return { room: saved.room || "patagonia-dic-2026", dbUrl: saved.dbUrl || "" };
+    }
+
+    function databaseUrl() {
+      return (syncConfig.dbUrl || FIREBASE_CONFIG.databaseURL || "").replace(/\/+$/, "");
+    }
+
+    function cacheKey() {
+      return STORAGE_KEY + ":" + databaseUrl() + ":" + syncConfig.room;
+    }
+
+    function saveLocalStamps() {
+      try { localStorage.setItem(cacheKey(), JSON.stringify({ remote: remoteStamps, pending: pendingStamps })); }
+      catch { setSyncStatus("storage"); }
+    }
+
+    function renderStamps() {
+      stampsState = { ...remoteStamps, ...pendingStamps };
+      saveLocalStamps();
+      renderSheet();
+      updateSyncBadge();
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+    }
+
+    function getEffectiveNow() {
+      return simulatedNow ? new Date(simulatedNow.getTime()) : new Date();
+    }
+
+    function chileParts(date) {
+      return Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Santiago", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+      }).formatToParts(date).map(part => [part.type, part.value]));
+    }
+
+    function formatChileClock(d) {
+      return new Intl.DateTimeFormat("es-CL", {
+        timeZone: "America/Santiago",
+        weekday: "short", day: "2-digit", month: "short",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      }).format(d);
+    }
+
+    function getCurrentTripActivity(now) {
+      const parts = chileParts(now);
+      const dateIso = parts.year + "-" + parts.month + "-" + parts.day;
+      const minsNow = Number(parts.hour) * 60 + Number(parts.minute);
+      const dayPage = PASSPORT_PAGES.find((p) => p.dateStr === dateIso);
+      if (!dayPage || !dayPage.events) {
+        return { statusText: "Fuera de ventana activa del itinerario (01–08 Dic 2026)", currentEventId: null };
+      }
+      for (const ev of dayPage.events) {
+        const [sh, sm] = ev.time.split(":").map(Number);
+        const [eh, em] = (ev.endTime || ev.time).split(":").map(Number);
+        const startM = sh * 60 + sm;
+        const endM = eh * 60 + em;
+        if (minsNow >= startM && minsNow <= endM) {
+          return { statusText: `En curso (${dayPage.tabLabel}): ${ev.title} (${ev.time})`, currentEventId: ev.id };
+        }
+        if (minsNow < startM) {
+          return { statusText: `Próxima (${dayPage.tabLabel}): ${ev.title} a las ${ev.time}`, currentEventId: null };
+        }
+      }
+      return { statusText: `Actividades del ${dayPage.tabLabel} completadas en horario`, currentEventId: null };
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("dayTabs");
+      tabsEl.innerHTML = PASSPORT_PAGES.map((page, idx) => `
+        <button type="button" class="day-tab ${idx === activePageIndex ? "active" : ""}" data-page-idx="${idx}">${page.tabLabel}</button>
+      `).join("");
+      tabsEl.querySelectorAll(".day-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePageIndex = Number(btn.dataset.pageIdx);
+          renderAll();
+        });
+      });
+    }
+
+    function renderSheet() {
+      const sheet = document.getElementById("passportSheet");
+      const page = PASSPORT_PAGES[activePageIndex];
+      const now = getEffectiveNow();
+      const liveInfo = getCurrentTripActivity(now);
+
+      if (page.isCover) {
+        sheet.className = "passport-sheet cover-mode";
+        sheet.innerHTML = `
+          <div class="cover-card">
+            <div class="cover-crest">✦</div>
+            <h1 class="cover-title">${page.title}</h1>
+            <p class="cover-subtitle">${page.subtitle}</p>
+            <div class="cover-meta">
+              <div class="meta-box"><div class="meta-label">Viajeros</div><div class="meta-val">${page.holders}</div></div>
+              <div class="meta-box"><div class="meta-label">Destino</div><div class="meta-val">${page.region}</div></div>
+              <div class="meta-box"><div class="meta-label">Vigencia</div><div class="meta-val">${page.dates}</div></div>
+            </div>
+            <div class="mrz-box">${escapeHtml(page.mrz).replace("\n", "<br>")}</div>
+          </div>
+          <div class="page-nav" style="border-top-color: rgba(207,163,85,0.25);">
+            <span></span>
+            <button type="button" class="btn btn-gold" id="goDay1Btn">Abrir Día 1 →</button>
+          </div>
+        `;
+        document.getElementById("goDay1Btn").addEventListener("click", () => {
+          activePageIndex = 1;
+          renderAll();
+        });
+        return;
+      }
+
+      sheet.className = "passport-sheet";
+      const eventsHtml = page.events.map((ev) => {
+        const stamp = stampsState[ev.id];
+        const isStamped = Boolean(stamp && stamp.stamped);
+        const isCurrent = liveInfo.currentEventId === ev.id;
+        const docBtn = ev.doc ? `<button type="button" class="mini-btn" data-open-doc="${ev.id}">📄 ${ev.doc.label}</button>` : "";
+        const mapBtn = `<a class="mini-btn" href="${ev.mapsUrl}" target="_blank" rel="noopener noreferrer">📍 Mapa</a>`;
+
+        return `
+          <article class="event-card ${isCurrent ? "is-current" : ""}">
+            <div class="event-time">${ev.time}${ev.endTime ? `<br><span style="font-weight:400; color:var(--ink-muted);">– ${ev.endTime}</span>` : ""}</div>
+            <div>
+              <h2 class="event-title">${ev.title}</h2>
+              <p class="event-note">${ev.note}</p>
+              <div class="event-actions">${docBtn}${mapBtn}</div>
+              ${isStamped ? `<div class="stamped-meta">Timbrado: ${escapeHtml(stamp.at)}</div>` : ""}
+            </div>
+            <button type="button" class="paw-stamp-btn ${isStamped ? "stamped" : ""}" data-stamp-id="${ev.id}" aria-pressed="${isStamped}" aria-label="${isStamped ? "Quitar timbre de" : "Timbrar"} ${ev.title}">
+              ${PAW_SVG}
+              <span>${isStamped ? "SELLADO" : "TIMBRAR"}</span>
+            </button>
+          </article>
+        `;
+      }).join("");
+
+      sheet.innerHTML = `
+        <div class="page-header">
+          <div>
+            <div class="live-tag">${page.displayDate}</div>
+            <h1 class="page-title">${page.title}</h1>
+          </div>
+          <span class="page-date">${page.tabLabel}</span>
+        </div>
+        <div class="live-banner">
+          <div>
+            <div class="live-tag">Marcador en tiempo real (Chile)</div>
+            <div>${liveInfo.statusText}</div>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted);">Toca una patita para estampar</span>
+        </div>
+        <div class="event-list">${eventsHtml}</div>
+        <div class="page-nav">
+          <button type="button" class="mini-btn" id="prevPageBtn">← Página anterior</button>
+          <span style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-muted);">Hoja ${activePageIndex} de ${PASSPORT_PAGES.length - 1}</span>
+          <button type="button" class="mini-btn" id="nextPageBtn">Página siguiente →</button>
+        </div>
+      `;
+
+      sheet.querySelectorAll(".paw-stamp-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.stampId;
+          const isStamped = Boolean(stampsState[id] && stampsState[id].stamped);
+          queueStamp(id, !isStamped);
+          const updatedBtn = sheet.querySelector(`[data-stamp-id="${id}"]`);
+          if (updatedBtn && stampsState[id] && stampsState[id].stamped) updatedBtn.classList.add("just-stamped");
+        });
+      });
+
+      sheet.querySelectorAll("[data-open-doc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const evId = btn.dataset.openDoc;
+          const found = page.events.find((e) => e.id === evId);
+          if (found && found.doc) openDocModal(found.title, found.doc);
+        });
+      });
+
+      document.getElementById("prevPageBtn").addEventListener("click", () => {
+        activePageIndex = Math.max(0, activePageIndex - 1);
+        renderAll();
+      });
+
+      document.getElementById("nextPageBtn").addEventListener("click", () => {
+        activePageIndex = Math.min(PASSPORT_PAGES.length - 1, activePageIndex + 1);
+        renderAll();
+      });
+    }
+
+    function openDocModal(eventTitle, doc) {
+      document.getElementById("docModalTitle").textContent = `${doc.label} · ${eventTitle}`;
+      document.getElementById("docModalBody").innerHTML = `
+        <p style="margin:0 0 6px; font-size:0.86rem; color:var(--ink-muted);">${doc.detail}</p>
+        <div class="code-box">${doc.code}</div>
+        <p style="margin:0; font-size:0.78rem; color:var(--ink-muted);">Presenta este código o respaldo al momento del check-in, ingreso o embarque.</p>
+      `;
+      document.getElementById("docModal").classList.add("open");
+    }
+
+    function stampsUrl() {
+      return databaseUrl() + "/passports/" + encodeURIComponent(syncConfig.room) + "/stamps.json";
+    }
+
+    function setSyncStatus(status) {
+      syncStatus = status;
+      updateSyncBadge();
+    }
+
+    function updateSyncBadge() {
+      const badge = document.getElementById("syncStatusBadge");
+      const count = Object.keys(pendingStamps).length;
+      let message;
+      if (!databaseUrl()) message = "Solo este teléfono · sin configurar";
+      else if (syncStatus === "permission") message = "Sin acceso · revisar reglas de Firebase";
+      else if (syncStatus === "storage") message = "No se pudo guardar en este teléfono";
+      else if (!navigator.onLine) message = "Sin conexión";
+      else if (count) message = "Guardando timbres";
+      else if (syncStatus === "live") message = "En vivo · " + syncConfig.room;
+      else if (syncStatus === "polling") message = "Conectado · recuperando conexión en vivo";
+      else if (syncStatus === "connecting") message = "Conectando sala…";
+      else message = "Reconectando sala…";
+      if (count) message += " · " + count + " pendiente" + (count === 1 ? "" : "s");
+      badge.textContent = message;
+    }
+
+    function queueStamp(id, stamped) {
+      if (!EVENT_IDS.includes(id)) return;
+      pendingStamps[id] = { stamped, at: stamped ? formatChileClock(new Date()) : "", updatedAt: Date.now() };
+      renderStamps();
+      flushPendingStamps();
+    }
+
+    async function flushPendingStamps() {
+      if (flushing || !databaseUrl() || !navigator.onLine || syncStatus === "permission") return;
+      flushing = true;
+      const generation = syncGeneration;
+      try {
+        while (generation === syncGeneration && Object.keys(pendingStamps).length) {
+          const id = Object.keys(pendingStamps)[0];
+          const operation = pendingStamps[id];
+          const url = stampsUrl().replace(/\.json$/, "/" + id + ".json");
+          const response = await fetch(url, {
+            method: "PUT", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(operation), signal: AbortSignal.timeout(12000)
+          });
+          if (generation !== syncGeneration) return;
+          if (!response.ok) {
+            setSyncStatus(response.status === 401 || response.status === 403 ? "permission" : "error");
+            return;
+          }
+          // A tap during this request stays in the queue and is written next.
+          if (pendingStamps[id] === operation) {
+            if (operation.stamped) remoteStamps[id] = operation;
+            else delete remoteStamps[id];
+            delete pendingStamps[id];
+          }
+          renderStamps();
+        }
+      } catch { if (generation === syncGeneration) setSyncStatus("error"); }
+      finally {
+        flushing = false;
+        if (generation !== syncGeneration) flushPendingStamps();
+      }
+    }
+
+    async function pullStampsFromFirebase() {
+      if (!databaseUrl() || !navigator.onLine) return;
+      const generation = syncGeneration;
+      try {
+        const response = await fetch(stampsUrl(), { cache: "no-store", signal: AbortSignal.timeout(12000) });
+        if (generation !== syncGeneration) return;
+        if (!response.ok) {
+          setSyncStatus(response.status === 401 || response.status === 403 ? "permission" : "error");
+          return;
+        }
+        const data = await response.json();
+        if (generation !== syncGeneration) return;
+        remoteStamps = cleanStamps(data);
+        setSyncStatus("polling");
+        renderStamps();
+        flushPendingStamps();
+      } catch { if (generation === syncGeneration) setSyncStatus("error"); }
+    }
+
+    function applyStreamEvent(event, patch = false) {
+      try {
+        const message = JSON.parse(event.data);
+        const parts = message.path.split("/").filter(Boolean);
+        if (!parts.length) {
+          remoteStamps = patch
+            ? cleanStamps({ ...remoteStamps, ...message.data })
+            : cleanStamps(message.data);
+        } else {
+          const id = parts[0];
+          if (!EVENT_IDS.includes(id)) return;
+          if (parts.length === 1) {
+            const value = patch ? { ...remoteStamps[id], ...message.data } : message.data;
+            const cleaned = cleanStamps({ [id]: value });
+            if (cleaned[id]) remoteStamps[id] = cleaned[id];
+            else delete remoteStamps[id];
+          } else if (parts.length === 2) {
+            const value = { ...remoteStamps[id], [parts[1]]: message.data };
+            const cleaned = cleanStamps({ [id]: value });
+            if (cleaned[id]) remoteStamps[id] = cleaned[id];
+            else delete remoteStamps[id];
+          }
+        }
+        setSyncStatus("live");
+        renderStamps();
+        flushPendingStamps();
+      } catch { setSyncStatus("error"); }
+    }
+
+    function startSync() {
+      syncGeneration++;
+      if (stream) stream.close();
+      stream = null;
+      if (!databaseUrl()) { setSyncStatus("local"); return; }
+      setSyncStatus("connecting");
+      // Firebase REST streams work with only databaseURL; no private key or SDK is needed.
+      if (typeof EventSource === "undefined") { pullStampsFromFirebase(); return; }
+      const generation = syncGeneration;
+      stream = new EventSource(stampsUrl());
+      stream.addEventListener("put", event => { if (generation === syncGeneration) applyStreamEvent(event); });
+      stream.addEventListener("patch", event => { if (generation === syncGeneration) applyStreamEvent(event, true); });
+      stream.addEventListener("cancel", () => {
+        if (generation !== syncGeneration) return;
+        stream.close(); setSyncStatus("permission");
+      });
+      stream.onerror = () => {
+        if (generation !== syncGeneration || syncStatus === "permission") return;
+        setSyncStatus("error");
+        pullStampsFromFirebase();
+      };
+      flushPendingStamps();
+    }
+
+    function updateClockAndBanner() {
+      const now = getEffectiveNow();
+      document.getElementById("chileClock").textContent = `Chile${simulatedNow ? " (Sim)" : ""}: ${formatChileClock(now)}`;
+      document.getElementById("liveStatusText").textContent = getCurrentTripActivity(now).statusText;
+      updateSyncBadge();
+      const activityKey = getCurrentTripActivity(now).statusText;
+      if (activityKey !== lastActivityKey) { lastActivityKey = activityKey; renderSheet(); }
+    }
+
+    function renderAll() {
+      renderTabs();
+      renderSheet();
+      updateClockAndBanner();
+    }
+
+    document.getElementById("toggleSimBtn").addEventListener("click", () => document.getElementById("simBar").classList.toggle("active"));
+    document.getElementById("applySimBtn").addEventListener("click", () => {
+      const d = document.getElementById("simDate").value || "2026-12-01";
+      const t = document.getElementById("simTime").value || "09:00";
+      simulatedNow = new Date(`${d}T${t}:00-03:00`);
+      renderAll();
+    });
+    document.getElementById("clearSimBtn").addEventListener("click", () => { simulatedNow = null; renderAll(); });
+    document.getElementById("resetStampsBtn").addEventListener("click", () => {
+      if (!confirm("¿Quitar todos los timbres de ambos teléfonos en esta sala?")) return;
+      // Queue each event, so clearing also works offline and in both phones.
+      for (const id of EVENT_IDS) pendingStamps[id] = { stamped: false, at: "", updatedAt: Date.now() };
+      renderStamps(); flushPendingStamps();
+    });
+    document.getElementById("closeDocModal").addEventListener("click", () => document.getElementById("docModal").classList.remove("open"));
+    document.getElementById("syncConfigBtn").addEventListener("click", () => {
+      document.getElementById("roomCodeInput").value = syncConfig.room || "patagonia-dic-2026";
+      document.getElementById("dbUrlInput").value = databaseUrl();
+      document.getElementById("syncModal").classList.add("open");
+    });
+    document.getElementById("closeSyncModal").addEventListener("click", () => document.getElementById("syncModal").classList.remove("open"));
+    document.getElementById("saveSyncBtn").addEventListener("click", () => {
+      const room = document.getElementById("roomCodeInput").value.trim() || DEFAULT_ROOM;
+      const dbUrl = document.getElementById("dbUrlInput").value.trim().replace(/\/+$/, "");
+      const hint = document.getElementById("syncHint");
+      if (!/^[a-zA-Z0-9_-]{1,64}$/.test(room)) {
+        hint.textContent = "Usa una sala con letras, números, guiones o guiones bajos (hasta 64 caracteres)."; return;
+      }
+      if (dbUrl && !/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:firebaseio\.com|firebasedatabase\.app)$/.test(dbUrl)) {
+        hint.textContent = "Pega la URL HTTPS de Realtime Database, sin rutas ni .json."; return;
+      }
+      const changed = room !== syncConfig.room || dbUrl !== databaseUrl();
+      if (changed && Object.keys(pendingStamps).length &&
+          !confirm("Hay timbres pendientes en esta sala. Se conservarán aquí para cuando vuelvas. ¿Cambiar de sala?")) return;
+      saveLocalStamps();
+      syncConfig = { room, dbUrl };
+      try { localStorage.setItem(SYNC_PREF_KEY, JSON.stringify(syncConfig)); } catch {}
+      if (changed) {
+        const saved = readStored(cacheKey(), {});
+        remoteStamps = cleanStamps(saved.remote);
+        pendingStamps = cleanStamps(saved.pending, true);
+        renderStamps();
+      }
+      startSync();
+      hint.textContent = databaseUrl() ? "Sala guardada. Revisa el estado de conexión en la barra superior." : "Agrega la URL de Realtime Database para compartir los timbres.";
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") document.querySelectorAll(".modal-backdrop.open").forEach(modal => modal.classList.remove("open"));
+    });
+    window.addEventListener("online", startSync);
+    window.addEventListener("offline", () => setSyncStatus("offline"));
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && databaseUrl()) startSync();
+    });
+    renderAll();
+    startSync();
+    setInterval(updateClockAndBanner, 1000);
+    setInterval(() => {
+      if (databaseUrl() && syncStatus !== "permission") {
+        if (syncStatus !== "live") pullStampsFromFirebase();
+        flushPendingStamps();
+      }
+    }, 5000);
+  </script>
+</body>
+</html>
