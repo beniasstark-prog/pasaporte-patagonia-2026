@@ -1,0 +1,29 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "passports": {
+      "patagonia-dic-2026": {
+        "stamps": {
+          ".read": true,
+          ".write": true,
+          "$eventId": {
+            ".validate": "$eventId.matches(/^(d1-e1|d1-e2|d1-e3|d1-e4|d2-e1|d2-e2|d2-e3|d3-e1|d3-e2|d4-e1|d4-e2|d4-e3|d4-e4|d5-e1|d5-e2|d5-e3|d5-e4|d6-e1|d6-e2|d7-e1|d7-e2|d7-e3|d7-e4|d8-e1)$/) && newData.hasChildren(['stamped', 'at', 'updatedAt'])",
+            "stamped": {
+              ".validate": "newData.isBoolean()"
+            },
+            "at": {
+              ".validate": "newData.isString() && newData.val().length <= 100"
+            },
+            "updatedAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    }
+  }
+}
