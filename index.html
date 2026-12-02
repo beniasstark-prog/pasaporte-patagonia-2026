@@ -549,307 +549,146 @@
       </svg>
     `;
 
-    const PASSPORT_PAGES = [
-      {
-        id: "cover",
-        tabLabel: "Portada",
-        isCover: true,
-        title: "Pasaporte de Expedición",
-        subtitle: "Magallanes & Torres del Paine · 01 al 08 de Diciembre 2026",
-        holders: "Benjamín Abarca & Mirla Allende",
-        region: "Región de Magallanes · Chile",
-        dates: "01 DIC 2026 – 08 DIC 2026",
-        mrz: "P<CHLBARCA<<BENJAMIN<Y<MIRLA<<<<<<<<<<<<<<<<<<\nPAT202612018CHL2612084MAGALLANES<<<<<<<<<<<<<<"
-      },
-      {
-        id: "day-1",
-        tabLabel: "Día 1 · 01 Dic",
-        dateStr: "2026-12-01",
-        displayDate: "Martes 01 de Diciembre de 2026",
-        title: "Santiago → Punta Arenas",
-        events: [
-          {
-            id: "d1-e1",
-            time: "08:30",
-            endTime: "09:15",
-            title: "Ingreso Estacionamiento Aeropuerto SCL",
-            note: "Entrada con patente y respaldo de reserva.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aeropuerto+Arturo+Merino+Benitez+Santiago",
-            doc: { label: "Reserva Estacionamiento", code: "EAP237458", detail: "Check-in 01.12.2026 · Salida 07.12.2026 · Terminal 1" }
-          },
-          {
-            id: "d1-e2",
-            time: "11:12",
-            endTime: "14:40",
-            title: "Vuelo SKY H2 1601 · SCL → PUQ",
-            note: "Salida desde Terminal 1 hacia Punta Arenas.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aeropuerto+Presidente+Carlos+Ibanez+del+Campo+Punta+Arenas",
-            doc: { label: "Tarjeta / Reserva SKY", code: "IXMLUW", detail: "Vuelo H2 1601 · Asientos 20E y 20F" }
-          },
-          {
-            id: "d1-e3",
-            time: "15:15",
-            endTime: "16:30",
-            title: "Check-in Patagonia Hotel & Apart Suite",
-            note: "Dejar equipaje y descansar tras el vuelo.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Patagonia+Hotel+Apart+Suite+Punta+Arenas",
-            doc: { label: "Reserva Patagonia Hotel", code: "5656026953 · PIN 1214", detail: "Punta Arenas · Confirmación de alojamiento" }
-          },
-          {
-            id: "d1-e4",
-            time: "20:00",
-            endTime: "22:00",
-            title: "Cena en La Yegua Loca",
-            note: "Primera noche en Punta Arenas.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=La+Yegua+Loca+Punta+Arenas",
-            doc: null
-          }
-        ]
-      },
-      {
-        id: "day-2",
-        tabLabel: "Día 2 · 02 Dic",
-        dateStr: "2026-12-02",
-        displayDate: "Miércoles 02 de Diciembre de 2026",
-        title: "Café, Fuerte Bulnes y Estrecho",
-        events: [
-          {
-            id: "d2-e1",
-            time: "09:00",
-            endTime: "10:15",
-            title: "Desayuno en Cactus Coffee",
-            note: "Café de especialidad antes de salir al sur.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Cactus+Coffee+Punta+Arenas",
-            doc: null
-          },
-          {
-            id: "d2-e2",
-            time: "11:00",
-            endTime: "13:30",
-            title: "Visita a Fuerte Bulnes",
-            note: "Recorrido histórico junto al Estrecho de Magallanes.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Fuerte+Bulnes+Magallanes",
-            doc: null
-          },
-          {
-            id: "d2-e3",
-            time: "14:00",
-            endTime: "16:00",
-            title: "Mirador del Estrecho de Magallanes",
-            note: "Paseo costero y vistas del estrecho.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Estrecho+de+Magallanes+Punta+Arenas",
-            doc: null
-          }
-        ]
-      },
-      {
-        id: "day-3",
-        tabLabel: "Día 3 · 03 Dic",
-        dateStr: "2026-12-03",
-        displayDate: "Jueves 03 de Diciembre de 2026",
-        title: "Parque Marino Francisco Coloane",
-        events: [
-          {
-            id: "d3-e1",
-            time: "06:30",
-            endTime: "16:30",
-            title: "Navegación Solo Expediciones",
-            note: "Avistamiento de fauna austral en Parque Marino Francisco Coloane.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Parque+Marino+Francisco+Coloane",
-            doc: { label: "Reserva Solo Expediciones", code: "COLOANE-03DEC", detail: "Expedición Parque Marino Francisco Coloane · 03 Dic 2026" }
-          },
-          {
-            id: "d3-e2",
-            time: "20:00",
-            endTime: "22:00",
-            title: "Cena en Aima Restaurant",
-            note: "Cierre de jornada en Punta Arenas.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aima+Restaurant+Punta+Arenas",
-            doc: null
-          }
-        ]
-      },
-      {
-        id: "day-4",
-        tabLabel: "Día 4 · 04 Dic",
-        dateStr: "2026-12-04",
-        displayDate: "Viernes 04 de Diciembre de 2026",
-        title: "Rumbo a Torres del Paine · 4x4",
-        events: [
-          {
-            id: "d4-e1",
-            time: "08:30",
-            endTime: "09:30",
-            title: "Café en Holaste! Specialty Coffee",
-            note: "Pausa matinal en Punta Arenas.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Holaste+Specialty+Coffee+Punta+Arenas",
-            doc: null
-          },
-          {
-            id: "d4-e2",
-            time: "10:00",
-            endTime: "11:00",
-            title: "Retiro de Suzuki Jimny 4x4",
-            note: "Revisión del vehículo y carga de combustible.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Punta+Arenas+Chile",
-            doc: { label: "Reserva Vehículo 4x4", code: "JIMNY-04DEC", detail: "Suzuki Jimny 4x4 · Retiro 04 Dic 2026" }
-          },
-          {
-            id: "d4-e3",
-            time: "14:30",
-            endTime: "18:30",
-            title: "Ingreso a Parque Nacional Torres del Paine",
-            note: "Ruta panorámica hacia el macizo.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Parque+Nacional+Torres+del+Paine",
-            doc: { label: "Entrada Torres del Paine", code: "3FH5U5KB10UF", detail: "Pase de acceso al parque nacional" }
-          },
-          {
-            id: "d4-e4",
-            time: "19:00",
-            endTime: "22:00",
-            title: "Pernocte en Camping Río Serrano",
-            note: "Noche dentro del parque.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Camping+Rio+Serrano+Torres+del+Paine",
-            doc: { label: "Reserva Camping Río Serrano", code: "RIO-SERRANO-04DEC", detail: "Pernocte 04 de diciembre · Torres del Paine" }
-          }
-        ]
-      },
-      {
-        id: "day-5",
-        tabLabel: "Día 5 · 05 Dic",
-        dateStr: "2026-12-05",
-        displayDate: "Sábado 05 de Diciembre de 2026",
-        title: "Glaciar Grey y Puerto Natales",
-        events: [
-          {
-            id: "d5-e1",
-            time: "08:30",
-            endTime: "13:30",
-            title: "Sector y Navegación Glaciar Grey",
-            note: "Hielos milenarios y sendero costero.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Glaciar+Grey+Torres+del+Paine",
-            doc: null
-          },
-          {
-            id: "d5-e2",
-            time: "16:30",
-            endTime: "18:00",
-            title: "Check-in AKA Patagonia",
-            note: "Llegada a Puerto Natales.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=AKA+Patagonia+Puerto+Natales",
-            doc: { label: "Reserva AKA Patagonia", code: "AKA-NATALES-05DEC", detail: "Alojamiento en Puerto Natales" }
-          },
-          {
-            id: "d5-e3",
-            time: "18:30",
-            endTime: "19:45",
-            title: "Sesión de Hot Tub",
-            note: "Relajo después de la jornada en el parque.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=AKA+Patagonia+Puerto+Natales",
-            doc: null
-          },
-          {
-            id: "d5-e4",
-            time: "20:30",
-            endTime: "22:30",
-            title: "Cena en Santolla Natales",
-            note: "Sabores del mar patagónico en Puerto Natales.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Santolla+Puerto+Natales",
-            doc: null
-          }
-        ]
-      },
-      {
-        id: "day-6",
-        tabLabel: "Día 6 · 06 Dic",
-        dateStr: "2026-12-06",
-        displayDate: "Domingo 06 de Diciembre de 2026",
-        title: "Lago Pehoé y The Singular",
-        events: [
-          {
-            id: "d6-e1",
-            time: "09:30",
-            endTime: "15:00",
-            title: "Miradores de Lago Pehoé",
-            note: "Recorrido escénico por los lagos y cuernos del Paine.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Lago+Pehoe+Torres+del+Paine",
-            doc: null
-          },
-          {
-            id: "d6-e2",
-            time: "21:00",
-            endTime: "23:30",
-            title: "Cena en The Singular Patagonia",
-            note: "Mesa confirmada a las 21:00 hrs.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Singular+Patagonia+Puerto+Natales",
-            doc: { label: "Reserva The Singular", code: "06/12 · 21:00 HRS", detail: "2 personas · Sr. Abarca · Confirmado por Rodrigo Uribe V." }
-          }
-        ]
-      },
-      {
-        id: "day-7",
-        tabLabel: "Día 7 · 07 Dic",
-        dateStr: "2026-12-07",
-        displayDate: "Lunes 07 de Diciembre de 2026",
-        title: "Cueva del Milodón y Regreso a SCL",
-        events: [
-          {
-            id: "d7-e1",
-            time: "09:30",
-            endTime: "10:30",
-            title: "Café en Cafeto",
-            note: "Desayuno y café antes de partir al aeropuerto.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Cafeto+Puerto+Natales",
-            doc: null
-          },
-          {
-            id: "d7-e2",
-            time: "11:00",
-            endTime: "13:00",
-            title: "Monumento Natural Cueva del Milodón",
-            note: "Visita en ruta hacia el aeropuerto de Puerto Natales.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Monumento+Natural+Cueva+del+Milodon",
-            doc: { label: "Entrada Cueva del Milodón", code: "X8WSD3YNLEXF", detail: "Pase de ingreso al monumento natural" }
-          },
-          {
-            id: "d7-e3",
-            time: "17:43",
-            endTime: "20:49",
-            title: "Vuelo LATAM LA252 · PNT → SCL",
-            note: "Regreso a Santiago (Terminal 1).",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aeropuerto+Arturo+Merino+Benitez+Santiago",
-            doc: { label: "Reserva LATAM LA252", code: "LA0456944ESIM", detail: "Salida 17:43 · Llegada 20:49 hrs" }
-          },
-          {
-            id: "d7-e4",
-            time: "21:15",
-            endTime: "22:00",
-            title: "Retiro en Estacionamiento SCL",
-            note: "Salida del estacionamiento con patente y comprobante.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Aeropuerto+Arturo+Merino+Benitez+Santiago",
-            doc: { label: "Comprobante Estacionamiento", code: "EAP237458", detail: "Check-out 07.12.2026 · Salida programada" }
-          }
-        ]
-      },
-      {
-        id: "day-8",
-        tabLabel: "Día 8 · 08 Dic",
-        dateStr: "2026-12-08",
-        displayDate: "Martes 08 de Diciembre de 2026",
-        title: "Cierre de Bitácora",
-        events: [
-          {
-            id: "d8-e1",
-            time: "09:00",
-            endTime: "12:00",
-            title: "Revisión Final de Recuerdos y Timbres",
-            note: "Últimos sellos de patita y cierre de la expedición.",
-            mapsUrl: "https://www.google.com/maps/search/?api=1&query=Chile",
-            doc: null
-          }
-        ]
-      }
-    ];
+    
+const PASSPORT_PAGES = [
+  {
+    id: "cover",
+    tabLabel: "Portada",
+    isCover: true,
+    title: "Pasaporte de Expedición",
+    subtitle: "Magallanes & Torres del Paine · 01 al 07 de Diciembre 2026",
+    holders: "Benjamín Abarca & Mirla Allende",
+    region: "Región de Magallanes · Chile",
+    dates: "01 DIC 2026 – 07 DIC 2026",
+    mrz: "P<CHLBARCA<<BENJAMIN<Y<MIRLA<<<<<<<<<<<<<<<<<<\nPAT202612017CHL2612074MAGALLANES<<<<<<<<<<<<<<"
+  }
+];
+
+function expeditionEvent(id, time, endTime, title, note, location) {
+  return {
+    id,
+    time,
+    endTime,
+    title,
+    note,
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=" +
+      encodeURIComponent(location + ", Magallanes, Chile"),
+    doc: null
+  };
+}
+
+const expeditionDays = [
+  {
+    title: "Llegada a Magallanes",
+    events: [
+      ["e1","08:30","09:15","Estacionamiento Aeropuerto SCL","Ingreso al estacionamiento reservado.","Aeropuerto Santiago"],
+      ["e2","11:12","16:06","Vuelo SKY H2 1601","Santiago a Punta Arenas, vía Puerto Montt.","Aeropuerto Punta Arenas"],
+      ["car","16:45","17:30","Retiro Hyundai Creta","Vehículo reservado hasta el 4 de diciembre.","Punta Arenas"],
+      ["e3","18:00","19:00","Check-in Patagonia Hotel & Apart Suite","Alojamiento del 1 al 4 de diciembre.","Patagonia Hotel Apart Suite"],
+      ["coast","19:00","20:00","Paseo por la Costanera","Primer encuentro con el Estrecho de Magallanes.","Costanera Punta Arenas"],
+      ["e4","20:30","22:30","Cena en La Yegua Loca","Reserva confirmada para dos personas.","La Yegua Loca Punta Arenas"]
+    ]
+  },
+  {
+    title: "Historia y Estrecho de Magallanes",
+    events: [
+      ["e1","08:30","09:30","Desayuno en Cactus Coffee","Café de especialidad.","Cactus Coffee Punta Arenas"],
+      ["e2","10:30","13:00","Fuerte Bulnes y Parque del Estrecho","Recorrido histórico y vistas panorámicas.","Fuerte Bulnes"],
+      ["hito","13:00","13:30","Hito Mitad de Chile","Parada fotográfica opcional.","Hito Mitad de Chile"],
+      ["lunch","13:30","14:30","Almuerzo tradicional","Kiosko Roca u otra alternativa local.","Kiosko Roca Punta Arenas"],
+      ["e3","15:00","17:15","Cementerio Sara Braun y Cerro de la Cruz","Patrimonio y vistas de Punta Arenas.","Cementerio Sara Braun"],
+      ["bar","17:30","19:00","Shackleton Bar","Pausa gastronómica.","Shackleton Bar Punta Arenas"]
+    ]
+  },
+  {
+    title: "Ballenas y glaciares",
+    events: [
+      ["e1","04:00","17:30","Navegación Solo Expediciones","Presentación obligatoria a las 04:00 en José Nogueira 1255. Regreso estimado y sujeto a condiciones meteorológicas.","José Nogueira 1255 Punta Arenas"],
+      ["rest","18:00","20:30","Descanso en el hotel","Tiempo libre después de la navegación.","Patagonia Hotel Apart Suite"],
+      ["e2","21:00","22:30","Cena en Aima Restaurant","Reserva confirmada para dos personas.","Aima Restaurant Punta Arenas"]
+    ]
+  },
+  {
+    title: "Rumbo a Torres del Paine",
+    events: [
+      ["breakfast","08:30","09:30","Desayuno y check-out","Última mañana en Punta Arenas.","Patagonia Hotel Apart Suite"],
+      ["creta","09:30","10:20","Devolución Hyundai Creta","Repostaje y entrega en sucursal cercana al hotel.","Punta Arenas"],
+      ["terminal","10:40","11:00","Presentación en terminal","Llegar con anticipación al embarque.","Bus Sur Punta Arenas"],
+      ["drive","11:00","14:15","Bus hacia Puerto Natales","Horario propuesto. Pasajes por confirmar.","Terminal Rodoviario Puerto Natales"],
+      ["lunch","14:30","15:30","Almuerzo en Baguales Brewery","Primera parada gastronómica en Puerto Natales.","Baguales Puerto Natales"],
+      ["e1","15:30","16:00","Holaste! Specialty Coffee","Parada opcional según horario de llegada.","Holaste Puerto Natales"],
+      ["e2","16:00","16:45","Retiro Suzuki Jimny 4x4","Vehículo con carpa de techo hasta el 7 de diciembre. Ajuste de horario por coordinar.","Patagonia Planet Puerto Natales"],
+      ["supplies","16:45","17:15","Compra de provisiones","Agua, alimentos y suministros para el campamento.","Puerto Natales"],
+      ["e3","17:15","19:45","Ruta Y-290 hacia Río Serrano","Ingreso por Portería Serrano. Confirmar horario de cierre.","Portería Serrano Torres del Paine"],
+      ["e4","19:45","23:00","Camping Río Serrano","Instalación de carpa de techo. Confirmar límite de check-in.","Camping Río Serrano Caja Los Andes"]
+    ]
+  },
+  {
+    title: "Glaciar Grey y Puerto Natales",
+    events: [
+      ["breakfast","08:30","09:30","Desayuno Río Serrano Hotel","Alternativa gastronómica por confirmar.","Río Serrano Hotel"],
+      ["checkout","09:30","10:30","Desmontaje del campamento","Organizar equipaje y realizar check-out antes de las 11:00.","Camping Río Serrano"],
+      ["weber","10:30","11:15","Ruta panorámica y Puente Weber","Parada fotográfica breve si hay tiempo suficiente.","Puente Weber Torres del Paine"],
+      ["greycheck","12:00","13:00","Check-in navegación Grey","Presentación en Hotel Lago Grey. Considerar caminata obligatoria hacia el embarque.","Hotel Lago Grey"],
+      ["e1","13:00","16:30","Navegación Glaciar Grey","Excursión reservada. Hora de término estimada.","Glaciar Grey"],
+      ["return","16:30","19:00","Regreso a Puerto Natales","Ruta panorámica en Suzuki Jimny.","Puerto Natales"],
+      ["e2","19:00","19:30","Check-in AKA Patagonia","Alojamiento del 5 al 7 de diciembre.","AKA Patagonia"],
+      ["e3","19:30","20:45","Descanso y hot tub","Sujeto a disponibilidad.","AKA Patagonia"],
+      ["e4","21:00","22:30","Cena en Santolla","Restaurante sin reserva previa.","Santolla Puerto Natales"]
+    ]
+  },
+  {
+    title: "Lagos y paisajes del Paine",
+    events: [
+      ["drive","07:30","10:00","Ruta panorámica hacia Lago Pehoé","Traslado en Suzuki Jimny. Verificar vigencia de entrada al parque.","Lago Pehoé Torres del Paine"],
+      ["e1","10:00","12:30","Lago Pehoé y sus orillas","Paseo tranquilo, fotografías y vistas de los Cuernos del Paine.","Mirador Lago Pehoé"],
+      ["lunch","13:00","14:15","Almuerzo en Hostería Pehoé","Reserva confirmada para dos personas. Llegar con anticipación para cruzar el puente.","Hostería Pehoé"],
+      ["walk","14:25","15:15","Salto Grande","Caminata opcional de aproximadamente 1,5 km ida y vuelta. Sujeta a viento y apertura.","Salto Grande Torres del Paine"],
+      ["nord","15:30","15:50","Mirador Lago Nordenskjöld","Parada panorámica cercana a la carretera.","Mirador Lago Nordenskjöld"],
+      ["sarmiento","16:15","16:35","Mirador Lago Sarmiento","Parada opcional según condiciones de ruta y tiempo disponible.","Mirador Lago Sarmiento"],
+      ["return","16:35","19:00","Regreso a AKA Patagonia","Traslado estimado. Omitir última parada si hay retrasos.","AKA Patagonia"],
+      ["hot","19:00","20:30","Descanso y preparación","Tiempo libre en el alojamiento.","AKA Patagonia"],
+      ["e2","21:00","23:00","Cena en The Singular Patagonia","Reserva confirmada para dos personas.","The Singular Patagonia"]
+    ]
+  },
+  {
+    title: "Cueva del Milodón y regreso",
+    events: [
+      ["breakfast","08:30","10:00","Desayuno y check-out","Última mañana en AKA Patagonia.","AKA Patagonia"],
+      ["e2","10:15","12:15","Monumento Natural Cueva del Milodón","Recorrido sencillo por la cueva principal. Confirmar flexibilidad del horario de entrada.","Cueva del Milodón"],
+      ["e1","12:30","13:40","Brunch en Cafeto","Última parada gastronómica en Puerto Natales.","Cafeto Puerto Natales"],
+      ["car","13:40","15:00","Repostaje y devolución Suzuki Jimny","Adelantar entrega si el vuelo sale a las 17:00.","Patagonia Planet Puerto Natales"],
+      ["airport","15:00","15:30","Traslado al aeropuerto","Transporte por coordinar.","Aeropuerto Teniente Julio Gallardo"],
+      ["e3","17:00","20:05","Vuelo LATAM LA252","Horario del comprobante original. Verificar posible reprogramación a las 17:43.","Aeropuerto Puerto Natales"],
+      ["e4","21:15","22:00","Retiro vehículo estacionamiento SCL","Fin de la expedición y regreso a casa.","Aeropuerto Santiago"]
+    ]
+  }
+];
+
+const weekdays = [
+  "Martes", "Miércoles", "Jueves", "Viernes",
+  "Sábado", "Domingo", "Lunes"
+];
+
+expeditionDays.forEach((day, index) => {
+  const n = index + 1;
+  const date = String(n).padStart(2, "0");
+
+  PASSPORT_PAGES.push({
+    id: "day-" + n,
+    tabLabel: "Día " + n + " · " + date + " Dic",
+    dateStr: "2026-12-" + date,
+    displayDate: weekdays[index] + " " + date +
+      " de Diciembre de 2026",
+    title: day.title,
+    events: day.events.map(event =>
+      expeditionEvent(
+        "d" + n + "-" + event[0],
+        ...event.slice(1)
+      )
+    )
+  });
+});
 
     const DEFAULT_ROOM = "patagonia-dic-2026";
     const EVENT_IDS = PASSPORT_PAGES.flatMap(page => (page.events || []).map(event => event.id));
